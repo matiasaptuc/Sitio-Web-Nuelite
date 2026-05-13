@@ -12,6 +12,27 @@ const whatsappUrl = buildWhatsAppUrl(
   site.contact.whatsapp,
   'Hola! Me interesa enterarme cuándo lanzan los productos Nuelite.'
 );
+
+const productTeasers = [
+  {
+    title: 'Skincare consciente',
+    description: 'Próximamente disponible.',
+    image: '/images/products/nuelite-product-mock-01.webp',
+    alt: 'Ilustración de envase tipo serum — línea Nuelite (referencia visual)',
+  },
+  {
+    title: 'Activos clínicos',
+    description: 'Próximamente disponible.',
+    image: '/images/products/nuelite-product-mock-02.webp',
+    alt: 'Ilustración de crema facial en envase minimalista — referencia visual',
+  },
+  {
+    title: 'Mantenimiento en casa',
+    description: 'Próximamente disponible.',
+    image: '/images/products/nuelite-product-mock-03.webp',
+    alt: 'Ilustración de rutina de productos — referencia visual',
+  },
+] as const;
 ---
 
 <BaseLayout
@@ -47,16 +68,29 @@ const whatsappUrl = buildWhatsAppUrl(
   <Section bg="cream" padding="normal">
     <Container>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {['Skincare consciente', 'Activos clínicos', 'Mantenimiento en casa'].map((cat, i) => (
-          <div class="aspect-[4/5] rounded-lg bg-sand p-8 flex flex-col">
-            <span class="font-display text-7xl text-clay tracking-tight" style="font-variation-settings: 'opsz' 144;">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 class="mt-auto font-display text-2xl tracking-tight" style="font-variation-settings: 'opsz' 40;">
-              {cat}
-            </h3>
-            <p class="mt-3 text-sm text-ink-soft">Próximamente disponible.</p>
-          </div>
+        {productTeasers.map((item, i) => (
+          <article class="rounded-lg bg-sand border border-line/50 overflow-hidden flex flex-col shadow-soft">
+            <div class="aspect-[3/2] bg-cream shrink-0">
+              <img
+                src={item.image}
+                alt={item.alt}
+                width={900}
+                height={600}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-8 flex flex-col flex-1">
+              <span class="font-display text-7xl text-clay tracking-tight leading-none" style="font-variation-settings: 'opsz' 144;">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="mt-6 font-display text-2xl tracking-tight" style="font-variation-settings: 'opsz' 40;">
+                {item.title}
+              </h3>
+              <p class="mt-3 text-sm text-ink-soft">{item.description}</p>
+            </div>
+          </article>
         ))}
       </div>
     </Container>

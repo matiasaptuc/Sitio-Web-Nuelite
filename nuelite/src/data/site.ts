@@ -9,7 +9,6 @@ export const site = {
   contact: {
     whatsapp: '+56 9 3172 9107',
     whatsappRaw: '56931729107',
-    email: 'hola@nuelite.cl',
     instagram: 'https://www.instagram.com/nuelite.cl/',
     instagramHandle: '@nuelite.cl',
     address: 'Av. San Josemaría Escrivá de Balaguer 13105, Vitacura, Santiago',

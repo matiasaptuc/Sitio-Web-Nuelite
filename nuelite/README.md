@@ -51,7 +51,7 @@ npm run preview
 | `/metodo-nu` | Storytelling del Natural Upgrade |
 | `/faq` | FAQ global agrupada por temas |
 | `/agenda` | Iframe AgendaPro + info logística |
-| `/contacto` | WhatsApp, IG, email, dirección |
+| `/contacto` | WhatsApp, IG, dirección |
 | `/productos` | Placeholder "Próximamente" |
 | `/404` | Página de error |
 
@@ -79,7 +79,6 @@ npm run preview
 - Imágenes: actualmente stock de Unsplash. Reemplazar con fotos reales del centro y casos antes/después (referencia: campos `heroImageUrl` en los frontmatter de `src/content/treatments`).
 - Número de WhatsApp en `src/data/site.ts` (`contact.whatsapp` y `contact.whatsappRaw`).
 - Dirección exacta en `src/data/site.ts` (`contact.address`).
-- Email real en `src/data/site.ts` (`contact.email`).
 - OG image default en `public/og-default.jpg` (1200×630px).
 - Verificar parámetro de AgendaPro para `?servicio=` en `src/lib/agendapro.ts` (actualmente con TODO).
 - Insertar Meta Pixel ID cuando la cuenta de ads esté lista.
