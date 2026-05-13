@@ -1,0 +1,70 @@
+---
+type Variant = 'primary' | 'secondary' | 'ghost' | 'wine';
+type Size = 'sm' | 'md' | 'lg';
+
+interface Props {
+  href?: string;
+  variant?: Variant;
+  size?: Size;
+  class?: string;
+  fullWidth?: boolean;
+  target?: string;
+  rel?: string;
+  ariaLabel?: string;
+  id?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  class: className = '',
+  fullWidth,
+  target,
+  rel,
+  ariaLabel,
+  id,
+} = Astro.props;
+
+const base =
+  'group relative inline-flex items-center justify-center gap-2 font-medium tracking-tight transition-[transform,background,color,border-color] duration-300 ease-out will-change-transform active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-3';
+
+const sizes: Record<Size, string> = {
+  sm: 'h-10 px-5 text-sm rounded-full',
+  md: 'h-12 px-7 text-[15px] rounded-full',
+  lg: 'h-14 px-9 text-base rounded-full',
+};
+
+const variants: Record<Variant, string> = {
+  primary:
+    'bg-ink text-cream border border-ink hover:bg-wine-deep hover:border-wine-deep',
+  secondary:
+    'bg-cream text-ink border border-ink/15 hover:border-ink hover:bg-sand',
+  wine:
+    'bg-wine text-cream border border-wine hover:bg-wine-deep hover:border-wine-deep',
+  ghost:
+    'bg-transparent text-ink border border-transparent hover:border-ink/20',
+};
+
+const classes = [
+  base,
+  sizes[size],
+  variants[variant],
+  fullWidth ? 'w-full' : '',
+  className,
+].join(' ');
+
+const isExternal = !!target;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  href={href}
+  class={classes}
+  target={target}
+  rel={isExternal ? rel ?? 'noopener noreferrer' : undefined}
+  aria-label={ariaLabel}
+  id={id}
+>
+  <span class="flex items-center gap-2"><slot /></span>
+</Tag>

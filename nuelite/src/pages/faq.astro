@@ -1,0 +1,141 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import FaqAccordion from '@/components/shared/FaqAccordion.astro';
+import AgendarButton from '@/components/shared/AgendarButton.astro';
+
+const groups = [
+  {
+    title: 'Sobre los tratamientos',
+    items: [
+      {
+        q: '¿Cuándo veré resultados?',
+        a: 'En la mayoría de los tratamientos notas cambios desde la primera sesión. Los resultados óptimos se consolidan entre 8 y 12 semanas post-protocolo, a medida que tu cuerpo genera nuevo colágeno y se adapta al estímulo muscular.',
+      },
+      {
+        q: '¿Cuántas sesiones necesito?',
+        a: 'Depende del tratamiento y zona. Recomendamos protocolos de 3–4 sesiones espaciadas cada 5–7 días. En la primera visita diseñamos un plan personalizado con base en tus objetivos.',
+      },
+      {
+        q: '¿Es seguro? ¿Tiene efectos secundarios?',
+        a: 'Sí. Nuestras tecnologías (Emsculpt NEO y Exilis Ultra 360) son aprobadas por FDA y BTL. Sin agujas, sin anestesia, sin downtime. Realizamos una evaluación previa para descartar contraindicaciones.',
+      },
+      {
+        q: '¿Duele?',
+        a: 'Ningún tratamiento es doloroso. Emsculpt NEO genera contracciones musculares intensas pero indoloras. Exilis Ultra 360 se siente como un calor agradable, similar a un masaje tibio.',
+      },
+    ],
+  },
+  {
+    title: 'Sobre las tecnologías',
+    items: [
+      {
+        q: '¿Qué es Emsculpt NEO?',
+        a: 'Es la tecnología no invasiva de body contouring que combina electromagnetismo de alta intensidad y radiofrecuencia: gana músculo y reduce grasa simultáneamente, sin downtime. Equivale al efecto de 20.000 sentadillas en 30 minutos.',
+      },
+      {
+        q: '¿Qué es Exilis Ultra 360?',
+        a: 'Es el primer y único equipo que combina radiofrecuencia y ultrasonido para tensar piel, reducir grasa localizada y trabajar contorno facial o corporal. Estimula colágeno y elastina desde la primera sesión.',
+      },
+      {
+        q: '¿Pueden hombres hacer los tratamientos?',
+        a: 'Sí. Nuestros tratamientos están diseñados para todo tipo de cuerpo. Emsculpt NEO es una herramienta ideal para complementar entrenamiento deportivo, y NU Glow funciona perfecto en piel masculina.',
+      },
+    ],
+  },
+  {
+    title: 'Sobre el método NU',
+    items: [
+      {
+        q: '¿Qué hace al Método NU diferente?',
+        a: 'Combinamos tecnología no invasiva de vanguardia, protocolos personalizados y asesoría nutricional en un solo enfoque. No vendemos cuerpos ideales — diseñamos transformaciones reales según tus objetivos.',
+      },
+      {
+        q: '¿Incluye nutrición?',
+        a: 'Sí. El componente nutricional es parte clave del Método NU. Ofrecemos asesoría personalizada que potencia y mantiene los resultados de los tratamientos.',
+      },
+    ],
+  },
+  {
+    title: 'Logística y precios',
+    items: [
+      {
+        q: '¿Dónde están?',
+        a: 'Estamos ubicados en Santiago, Chile. La dirección exacta se confirma al agendar tu primera evaluación.',
+      },
+      {
+        q: '¿Cómo agendo?',
+        a: 'Puedes agendar online en nuestro sistema AgendaPro (link en cada tratamiento o en la página Agenda), o conversar primero con nosotras por WhatsApp si tienes dudas.',
+      },
+      {
+        q: '¿Aceptan tarjeta?',
+        a: 'Sí. Aceptamos todos los medios de pago: tarjetas de crédito, débito y transferencias. Ofrecemos packs con descuento para protocolos completos.',
+      },
+      {
+        q: '¿Tienen cancelación?',
+        a: 'Sí. Puedes reagendar tu sesión hasta 24 horas antes sin costo. Después de ese plazo se aplica la política de cancelación.',
+      },
+    ],
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: groups.flatMap((g) =>
+    g.items.map((i) => ({
+      '@type': 'Question',
+      name: i.q,
+      acceptedAnswer: { '@type': 'Answer', text: i.a },
+    }))
+  ),
+};
+---
+
+<BaseLayout
+  title="Preguntas frecuentes"
+  description="Respuestas a las preguntas más comunes sobre tratamientos, tecnologías Emsculpt NEO y Exilis Ultra 360, el Método NU y logística en Nuelite."
+  jsonLd={faqLd}
+>
+  <section class="bg-cream pt-16 pb-12 lg:pt-24 lg:pb-16 border-b border-line/60">
+    <Container>
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h1 class="mt-5 font-display leading-[0.92] tracking-[-0.035em]" style="font-size: clamp(2.75rem, 8vw, 7rem); font-variation-settings: 'opsz' 144, 'SOFT' 50;">
+        Lo que más<br />
+        <span class="italic font-light" style="font-variation-settings: 'opsz' 144, 'SOFT' 100;">nos preguntan</span>.
+      </h1>
+    </Container>
+  </section>
+
+  <Section bg="cream" padding="loose">
+    <Container>
+      <div class="space-y-20">
+        {groups.map((g) => (
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20">
+            <div class="lg:col-span-4">
+              <h2 class="font-display text-3xl lg:text-4xl tracking-tight leading-tight" style="font-variation-settings: 'opsz' 60;">
+                {g.title}
+              </h2>
+            </div>
+            <div class="lg:col-span-8">
+              <FaqAccordion items={g.items} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-24 rounded-lg bg-sand p-10 lg:p-16 flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-16">
+        <div class="flex-1">
+          <h3 class="font-display leading-tight tracking-tight" style="font-size: clamp(1.75rem, 3.5vw, 2.75rem); font-variation-settings: 'opsz' 60;">
+            ¿Tienes otra pregunta?
+          </h3>
+          <p class="mt-4 text-ink-soft max-w-xl">
+            Conversemos por WhatsApp. Te respondemos rápido y sin compromiso.
+          </p>
+        </div>
+        <AgendarButton size="lg" label="Conversar ahora" />
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

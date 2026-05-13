@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<BaseLayout title="Página no encontrada" noindex>
+  <section class="bg-cream py-32 lg:py-44 min-h-[70vh] grid place-items-center">
+    <Container>
+      <div class="max-w-xl mx-auto text-center">
+        <p class="eyebrow">Error 404</p>
+        <h1 class="mt-6 font-display leading-[0.92] tracking-[-0.04em]" style="font-size: clamp(3rem, 10vw, 8rem); font-variation-settings: 'opsz' 144, 'SOFT' 50;">
+          Página<br />
+          <span class="italic font-light" style="font-variation-settings: 'opsz' 144, 'SOFT' 120;">no encontrada</span>.
+        </h1>
+        <p class="mt-8 text-lg text-ink-soft leading-relaxed">
+          La página que buscas no existe o fue movida. Volvamos al inicio o explora los tratamientos.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <Button href="/" size="md">
+            Volver al inicio
+            <Icon name="arrow-right" size={14} />
+          </Button>
+          <Button href="/tratamientos" variant="secondary" size="md">
+            Ver tratamientos
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

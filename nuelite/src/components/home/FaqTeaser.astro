@@ -1,0 +1,47 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import FaqAccordion from '@/components/shared/FaqAccordion.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const items = [
+  {
+    q: '¿Cuándo veré resultados?',
+    a: 'En la mayoría de los tratamientos notas cambios desde la primera sesión. Los resultados óptimos se consolidan entre 8 y 12 semanas post-protocolo, a medida que tu cuerpo genera nuevo colágeno y se adapta al estímulo muscular.',
+  },
+  {
+    q: '¿Duele?',
+    a: 'Ningún tratamiento es invasivo ni doloroso. Emsculpt NEO genera contracciones musculares intensas pero indoloras; Exilis Ultra 360 se siente como calor agradable. Sin agujas, sin anestesia, sin downtime.',
+  },
+  {
+    q: '¿Cuántas sesiones necesito?',
+    a: 'Depende del tratamiento y zona. Recomendamos protocolos de 3–4 sesiones espaciadas cada 5–7 días para resultados consolidados. En la primera visita diseñamos un plan personalizado.',
+  },
+  {
+    q: '¿Es seguro para mí?',
+    a: 'Sí. Nuestras tecnologías son aprobadas por FDA y aptas para todo tipo de piel y cuerpo. Realizamos una evaluación previa para descartar contraindicaciones y diseñar el protocolo correcto.',
+  },
+];
+---
+
+<Section bg="cream" padding="loose">
+  <Container>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+      <div class="lg:col-span-4 lg:sticky lg:top-32 lg:self-start">
+        <p class="eyebrow">Dudas frecuentes</p>
+        <h2 class="mt-5 font-display leading-[0.95] tracking-[-0.03em]" style="font-size: clamp(2.5rem, 5.5vw, 4.5rem); font-variation-settings: 'opsz' 80;">
+          Las preguntas<br />
+          <span class="italic font-light" style="font-variation-settings: 'opsz' 144, 'SOFT' 100;">que más nos hacen</span>.
+        </h2>
+        <Button href="/faq" variant="secondary" size="md" class="mt-8">
+          Ver todas
+          <Icon name="arrow-right" size={14} />
+        </Button>
+      </div>
+      <div class="lg:col-span-8">
+        <FaqAccordion items={items} />
+      </div>
+    </div>
+  </Container>
+</Section>

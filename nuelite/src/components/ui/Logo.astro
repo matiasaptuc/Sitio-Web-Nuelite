@@ -1,0 +1,35 @@
+---
+interface Props {
+  class?: string;
+  size?: 'sm' | 'md' | 'lg';
+  color?: 'ink' | 'cream';
+}
+const { class: className = '', size = 'md', color = 'ink' } = Astro.props;
+
+const sizes = {
+  sm: 'text-lg',
+  md: 'text-2xl',
+  lg: 'text-3xl',
+};
+
+const colors = {
+  ink: 'text-ink',
+  cream: 'text-cream',
+};
+---
+<a
+  href="/"
+  class:list={[
+    'inline-flex items-baseline gap-0 font-display tracking-[-0.04em]',
+    sizes[size],
+    colors[color],
+    className,
+  ]}
+  aria-label="Nuelite — Inicio"
+>
+  <span class="font-medium" style="font-variation-settings: 'opsz' 144, 'SOFT' 0;">Nu</span><span
+    class="font-light italic -ml-px"
+    style="font-variation-settings: 'opsz' 144, 'SOFT' 100;">elite</span><span
+    class="ml-1 inline-block h-1 w-1 rounded-full bg-wine align-baseline"
+  ></span>
+</a>

@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import TreatmentCard from '@/components/treatments/TreatmentCard.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const all = await getCollection('treatments');
+const sorted = all.sort((a, b) => a.data.order - b.data.order);
+---
+
+<Section bg="sand" padding="loose" id="tratamientos">
+  <Container>
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+      <div class="max-w-xl">
+        <p class="eyebrow">Tratamientos</p>
+        <h2 class="mt-5 font-display leading-[0.95] tracking-[-0.03em]" style="font-size: clamp(2.5rem, 5.5vw, 4.5rem); font-variation-settings: 'opsz' 80;">
+          Tratamientos<br />
+          <span class="italic font-light" style="font-variation-settings: 'opsz' 144, 'SOFT' 100;">para resultados reales</span>.
+        </h2>
+      </div>
+      <Button href="/tratamientos" variant="secondary" size="md">
+        Ver todos
+        <Icon name="arrow-up-right" size={14} />
+      </Button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {sorted.map((t, i) => (
+        <TreatmentCard
+          slug={t.id}
+          name={t.data.name}
+          tagline={t.data.tagline}
+          tech={t.data.tech}
+          category={t.data.category}
+          tier={t.data.tier}
+          duration={t.data.duration}
+          sessions={t.data.sessions.recommended}
+          pricePerSession={t.data.pricePerSession}
+          packPrice={t.data.pack?.price}
+          imageUrl={t.data.heroImageUrl}
+          index={i}
+        />
+      ))}
+    </div>
+  </Container>
+</Section>

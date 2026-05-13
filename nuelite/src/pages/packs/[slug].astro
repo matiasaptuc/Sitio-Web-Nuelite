@@ -1,0 +1,135 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import Badge from '@/components/ui/Badge.astro';
+import AgendarButton from '@/components/shared/AgendarButton.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { formatPriceShort } from '@/lib/format';
+
+export async function getStaticPaths() {
+  const packs = await getCollection('packs');
+  return packs.map((p) => ({ params: { slug: p.id }, props: { pack: p } }));
+}
+
+const { pack } = Astro.props;
+const data = pack.data;
+
+const includesResolved = await Promise.all(
+  data.includes.map(async (i) => {
+    const t = await getEntry('treatments', i.treatment.id);
+    return { sessions: i.sessions, treatment: t! };
+  })
+);
+
+const totalIfSeparate = includesResolved.reduce(
+  (sum, i) => sum + i.sessions * i.treatment.data.pricePerSession,
+  0
+);
+const savings = Math.max(0, totalIfSeparate - data.price);
+const savingsPct = totalIfSeparate ? Math.round((savings / totalIfSeparate) * 100) : 0;
+---
+
+<BaseLayout
+  title={`Pack ${data.name}`}
+  description={data.tagline}
+  whatsappMessage={`Hola! Me interesa el pack ${data.name}. ¿Pueden contarme más?`}
+>
+  <section class="bg-cream pt-12 lg:pt-16 pb-20 border-b border-line/60">
+    <Container>
+      <nav class="text-xs text-ink-soft tracking-tight mb-10 flex items-center gap-2">
+        <a href="/" class="hover:text-ink transition">Inicio</a>
+        <span>/</span>
+        <a href="/packs" class="hover:text-ink transition">Packs</a>
+        <span>/</span>
+        <span class="text-ink">{data.name}</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7">
+          <Badge variant="ink">Pack premium</Badge>
+          <h1 class="mt-6 font-display leading-[0.95] tracking-[-0.035em]" style="font-size: clamp(2.75rem, 7vw, 6rem); font-variation-settings: 'opsz' 144, 'SOFT' 50;">
+            {data.name}
+          </h1>
+          <p class="mt-6 max-w-xl font-display italic text-2xl text-ink-soft leading-tight" style="font-variation-settings: 'opsz' 60;">
+            {data.tagline}
+          </p>
+
+          <div class="mt-12">
+            <p class="eyebrow">Qué incluye</p>
+            <ul class="mt-5 space-y-3">
+              {includesResolved.map(({ sessions, treatment }) => (
+                <li class="flex items-start gap-4 bg-sand rounded-md p-5">
+                  <span class="font-display text-2xl text-clay shrink-0 w-10" style="font-variation-settings: 'opsz' 40;">
+                    {String(sessions).padStart(2, '0')}
+                  </span>
+                  <div class="flex-1">
+                    <a href={`/tratamientos/${treatment.id}`} class="font-display text-2xl tracking-tight hover:text-wine transition" style="font-variation-settings: 'opsz' 40;">
+                      {treatment.data.name}
+                    </a>
+                    <p class="text-sm text-ink-soft mt-1">
+                      {treatment.data.tech} · {sessions} sesion{sessions > 1 ? 'es' : ''}
+                    </p>
+                  </div>
+                  <Icon name="arrow-up-right" size={18} class="text-ink-soft mt-2" />
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {data.benefits.length > 0 && (
+            <div class="mt-14">
+              <p class="eyebrow">Beneficios</p>
+              <ul class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {data.benefits.map((b: string) => (
+                  <li class="flex items-center gap-3 text-sm">
+                    <Icon name="check" size={16} class="text-wine shrink-0" />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <div class="lg:col-span-5">
+          <aside class="rounded-lg bg-ink text-cream p-8 lg:p-10 shadow-card sticky top-28">
+            <p class="eyebrow text-clay">Precio total</p>
+            <p class="font-display mt-3 leading-none tracking-tight" style="font-size: clamp(3rem, 6vw, 4.5rem); font-variation-settings: 'opsz' 80;">
+              {formatPriceShort(data.price)}
+            </p>
+            {savings > 0 && (
+              <p class="mt-4 text-sm text-cream/70">
+                Ahorras <span class="text-cream font-medium">{formatPriceShort(savings)}</span>
+                {savingsPct > 0 && ` (${savingsPct}%)`} vs comprar suelto.
+              </p>
+            )}
+
+            <div class="mt-8 space-y-3">
+              <AgendarButton variant="secondary" size="lg" fullWidth label={`Reservar ${data.name}`} />
+              <a href="/contacto" class="block text-center text-sm text-cream/70 underline underline-offset-4 hover:text-cream transition">
+                Conversemos primero por WhatsApp
+              </a>
+            </div>
+
+            <div class="mt-10 pt-8 border-t border-cream/15 space-y-3 text-sm text-cream/70">
+              <p class="flex items-start gap-2">
+                <Icon name="check" size={16} class="text-clay shrink-0 mt-0.5" />
+                Evaluación inicial sin costo
+              </p>
+              <p class="flex items-start gap-2">
+                <Icon name="check" size={16} class="text-clay shrink-0 mt-0.5" />
+                Plan personalizado según tu evaluación
+              </p>
+              <p class="flex items-start gap-2">
+                <Icon name="check" size={16} class="text-clay shrink-0 mt-0.5" />
+                Sesiones distribuidas en 4–8 semanas
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

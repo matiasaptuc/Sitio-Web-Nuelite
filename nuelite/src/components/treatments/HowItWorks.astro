@@ -1,0 +1,20 @@
+---
+interface Step { title: string; description: string; }
+interface Props { steps: Step[]; }
+const { steps } = Astro.props;
+---
+<div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-line rounded-lg overflow-hidden border border-line">
+  {steps.map((step, i) => (
+    <div class="bg-cream p-8 lg:p-10">
+      <p class="font-display text-6xl text-clay tracking-tight" style="font-variation-settings: 'opsz' 144;">
+        {String(i + 1).padStart(2, '0')}
+      </p>
+      <h4 class="font-display text-xl mt-4 tracking-tight" style="font-variation-settings: 'opsz' 32;">
+        {step.title}
+      </h4>
+      <p class="text-ink-soft mt-3 leading-relaxed text-[15px]">
+        {step.description}
+      </p>
+    </div>
+  ))}
+</div>

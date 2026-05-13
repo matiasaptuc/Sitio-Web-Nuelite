@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { site } from '@/data/site';
+import { buildAgendaUrl, buildWhatsAppUrl } from '@/lib/agendapro';
+
+const agendaUrl = buildAgendaUrl({ source: 'agenda-page' });
+const whatsappUrl = buildWhatsAppUrl(
+  site.contact.whatsapp,
+  '¡Hola! Quiero agendar pero tengo una duda.'
+);
+---
+
+<BaseLayout
+  title="Agenda tu tratamiento"
+  description="Agenda tu tratamiento online en Nuelite. Sistema seguro 24/7 vía AgendaPro o conversa primero por WhatsApp."
+>
+  <section class="bg-cream pt-12 lg:pt-16 pb-10 border-b border-line/60">
+    <Container>
+      <p class="eyebrow">Agenda online</p>
+      <div class="mt-5 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+        <h1 class="font-display leading-[0.95] tracking-[-0.035em]" style="font-size: clamp(2.5rem, 6vw, 5rem); font-variation-settings: 'opsz' 144, 'SOFT' 50;">
+          Elige tu<br />
+          <span class="italic font-light" style="font-variation-settings: 'opsz' 144, 'SOFT' 100;">próxima sesión</span>.
+        </h1>
+        <div class="flex flex-wrap items-center gap-3">
+          <Button href={whatsappUrl} target="_blank" variant="secondary" size="md">
+            <Icon name="whatsapp" size={16} />
+            Conversar por WhatsApp
+          </Button>
+          <Button href={agendaUrl} target="_blank" variant="primary" size="md">
+            Abrir en pestaña nueva
+            <Icon name="arrow-up-right" size={14} />
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="bg-cream pb-20">
+    <Container>
+      <div class="rounded-lg overflow-hidden border border-line bg-cream shadow-soft">
+        <iframe
+          src={agendaUrl}
+          title="Agenda en línea Nuelite"
+          loading="lazy"
+          class="w-full"
+          style="height: min(85vh, 900px); border: 0;"
+        ></iframe>
+        <noscript>
+          <div class="p-10 text-center text-ink-soft">
+            <p>Activa JavaScript para ver el sistema de agendamiento, o</p>
+            <a href={agendaUrl} class="underline underline-offset-4 text-wine">abre AgendaPro en una pestaña nueva</a>.
+          </div>
+        </noscript>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-md bg-sand p-6">
+          <Icon name="clock" size={20} class="text-wine" />
+          <h3 class="font-display text-xl mt-4 tracking-tight" style="font-variation-settings: 'opsz' 32;">Horarios</h3>
+          <p class="mt-2 text-sm text-ink-soft">{site.contact.hours}</p>
+        </div>
+        <div class="rounded-md bg-sand p-6">
+          <Icon name="shield" size={20} class="text-wine" />
+          <h3 class="font-display text-xl mt-4 tracking-tight" style="font-variation-settings: 'opsz' 32;">Política de cancelación</h3>
+          <p class="mt-2 text-sm text-ink-soft">Reagenda hasta 24h antes sin costo.</p>
+        </div>
+        <div class="rounded-md bg-sand p-6">
+          <Icon name="sparkle" size={20} class="text-wine" />
+          <h3 class="font-display text-xl mt-4 tracking-tight" style="font-variation-settings: 'opsz' 32;">Primera visita</h3>
+          <p class="mt-2 text-sm text-ink-soft">Evaluación inicial incluida sin costo en cada tratamiento.</p>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

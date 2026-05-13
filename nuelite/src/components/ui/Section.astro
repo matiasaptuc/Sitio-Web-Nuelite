@@ -1,0 +1,33 @@
+---
+interface Props {
+  class?: string;
+  bg?: 'cream' | 'sand' | 'ink' | 'wine';
+  id?: string;
+  padding?: 'tight' | 'normal' | 'loose';
+}
+const {
+  class: className = '',
+  bg = 'cream',
+  id,
+  padding = 'normal',
+} = Astro.props;
+
+const bgClasses = {
+  cream: 'bg-cream text-ink',
+  sand: 'bg-sand text-ink',
+  ink: 'bg-ink text-cream',
+  wine: 'bg-wine text-cream',
+};
+
+const paddingClasses = {
+  tight: 'py-12 md:py-16',
+  normal: 'py-20 md:py-28',
+  loose: 'py-28 md:py-40',
+};
+---
+<section
+  id={id}
+  class:list={[bgClasses[bg], paddingClasses[padding], 'relative', className]}
+>
+  <slot />
+</section>

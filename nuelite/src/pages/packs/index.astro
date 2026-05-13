@@ -1,0 +1,116 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import Badge from '@/components/ui/Badge.astro';
+import AgendarButton from '@/components/shared/AgendarButton.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { formatPriceShort } from '@/lib/format';
+
+const packsRaw = (await getCollection('packs')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const packs = await Promise.all(
+  packsRaw.map(async (p) => {
+    const items = await Promise.all(
+      p.data.includes.map(async (inc) => {
+        const t = await getEntry('treatments', inc.treatment.id);
+        return { sessions: inc.sessions, name: t?.data.name ?? inc.treatment.id };
+      })
+    );
+    return { id: p.id, data: p.data, items };
+  })
+);
+---
+
+<BaseLayout
+  title="Packs combinados"
+  description="Packs premium combinados de Nuelite. Body Booster, Lift & Glow y Body Reset 3 — protocolos integrales con descuento exclusivo."
+>
+  <section class="bg-cream pt-16 pb-12 lg:pt-24 lg:pb-16 border-b border-line/60">
+    <Container>
+      <p class="eyebrow">Packs combinados</p>
+      <h1 class="mt-5 font-display leading-[0.92] tracking-[-0.035em]" style="font-size: clamp(2.75rem, 8vw, 7rem); font-variation-settings: 'opsz' 144, 'SOFT' 50;">
+        Protocolos<br />
+        <span class="italic font-light" style="font-variation-settings: 'opsz' 144, 'SOFT' 100;">integrales</span>.
+      </h1>
+      <p class="mt-7 max-w-2xl text-lg text-ink-soft leading-relaxed">
+        Diseñamos planes únicos que combinan tratamientos faciales y corporales para
+        resultados más completos. Mejor precio que comprar cada sesión por separado.
+      </p>
+    </Container>
+  </section>
+
+  <Section bg="cream" padding="loose">
+    <Container>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {packs.map((pack, i) => (
+          <a
+            href={`/packs/${pack.id}`}
+            data-i={i}
+            class="group relative flex flex-col bg-sand rounded-lg overflow-hidden border border-line/60 hover:border-ink/40 transition-all duration-500 hover:-translate-y-1"
+          >
+            <div class="relative aspect-[4/3] overflow-hidden bg-clay">
+              {pack.data.heroImageUrl && (
+                <img
+                  src={pack.data.heroImageUrl}
+                  alt={pack.data.name}
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  class="w-full h-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-105"
+                />
+              )}
+              <span class="absolute top-4 left-4">
+                <Badge variant="ink">Pack</Badge>
+              </span>
+              <div class="absolute bottom-4 right-4 w-11 h-11 rounded-full bg-cream/95 text-ink inline-flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-500">
+                <Icon name="arrow-up-right" size={18} />
+              </div>
+            </div>
+
+            <div class="p-7 flex-1 flex flex-col">
+              <h2 class="font-display text-3xl tracking-tight leading-tight" style="font-variation-settings: 'opsz' 40;">
+                {pack.data.name}
+              </h2>
+              <p class="mt-3 text-ink-soft leading-snug">{pack.data.tagline}</p>
+
+              <ul class="mt-5 space-y-2 text-sm">
+                {pack.items.map((item) => (
+                  <li class="flex items-start gap-2">
+                    <Icon name="check" size={16} class="text-wine mt-0.5 shrink-0" />
+                    <span class="text-ink-soft">
+                      {item.sessions}× {item.sessions > 1 ? 'sesiones' : 'sesión'} <span class="text-ink">{item.name}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-auto pt-6 border-t border-clay/30 flex items-end justify-between gap-4">
+                <div>
+                  <p class="eyebrow text-ink-soft text-[10px]">Precio total</p>
+                  <p class="font-display text-3xl tracking-tight mt-1" style="font-variation-settings: 'opsz' 40;">
+                    {formatPriceShort(pack.data.price)}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-20 rounded-lg bg-ink text-cream p-10 lg:p-16 flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-16">
+        <div class="flex-1">
+          <p class="eyebrow text-clay">Plan personalizado</p>
+          <h3 class="mt-4 font-display leading-tight tracking-tight" style="font-size: clamp(1.75rem, 3.5vw, 2.75rem); font-variation-settings: 'opsz' 60;">
+            ¿No encuentras el pack ideal para ti?
+          </h3>
+          <p class="mt-4 text-cream/70 max-w-xl">
+            Te diseñamos un protocolo NU a medida combinando los tratamientos que necesitas.
+          </p>
+        </div>
+        <AgendarButton variant="secondary" size="lg" label="Reservar evaluación" />
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

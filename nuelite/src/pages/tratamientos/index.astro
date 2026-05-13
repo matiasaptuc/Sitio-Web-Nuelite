@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import TreatmentFilter from '@/components/treatments/TreatmentFilter.tsx';
+import { parseFiltersFromSearchParams } from '@/lib/filter';
+
+const all = await getCollection('treatments');
+const sorted = all.sort((a, b) => a.data.order - b.data.order);
+
+const treatments = sorted.map((t) => ({
+  slug: t.id,
+  name: t.data.name,
+  tagline: t.data.tagline,
+  tech: t.data.tech,
+  category: t.data.category,
+  tier: t.data.tier,
+  zones: t.data.zones,
+  benefits: t.data.benefits,
+  duration: t.data.duration,
+  sessions: t.data.sessions.recommended,
+  pricePerSession: t.data.pricePerSession,
+  imageUrl: t.data.heroImageUrl,
+}));
+
+const filters = parseFiltersFromSearchParams(Astro.url.searchParams);
+---
+
+<BaseLayout
+  title="Tratamientos"
+  description="Catálogo completo de tratamientos faciales y corporales en Nuelite. Filtra por beneficio, zona o categoría. Tecnología Emsculpt NEO y Exilis Ultra 360."
+>
+  <section class="bg-cream pt-16 pb-12 lg:pt-24 lg:pb-16 border-b border-line/60">
+    <Container>
+      <p class="eyebrow">Catálogo · Método NU</p>
+      <h1 class="mt-5 font-display leading-[0.92] tracking-[-0.035em]" style="font-size: clamp(2.75rem, 8vw, 7rem); font-variation-settings: 'opsz' 144, 'SOFT' 50;">
+        Tratamientos<br />
+        <span class="italic font-light" style="font-variation-settings: 'opsz' 144, 'SOFT' 100;">faciales y corporales</span>.
+      </h1>
+      <p class="mt-7 max-w-2xl text-lg text-ink-soft leading-relaxed">
+        Encuentra tu tratamiento ideal filtrando por lo que buscas mejorar. Todos
+        nuestros protocolos son no invasivos, FDA approved y diseñados a tu medida.
+      </p>
+    </Container>
+  </section>
+
+  <Section bg="cream" padding="tight">
+    <Container>
+      <TreatmentFilter
+        client:load
+        treatments={treatments}
+        initialBeneficio={filters.beneficio}
+        initialZona={filters.zona}
+        initialCategoria={filters.categoria}
+      />
+    </Container>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+import { formatCLP, formatPriceShort } from '@/lib/format';
+import AgendarButton from '@/components/shared/AgendarButton.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  name: string;
+  slug: string;
+  serviceId?: string;
+  duration: number;
+  sessions: { recommended: number; min: number };
+  pricePerSession: number;
+  pack?: { sessions: number; price: number; discountPct: number };
+}
+const { name, slug, serviceId, duration, sessions, pricePerSession, pack } = Astro.props;
+---
+
+<aside class="rounded-lg bg-cream border border-line p-8 lg:p-10 shadow-soft sticky top-28">
+  <p class="eyebrow text-ink-soft">Tratamiento</p>
+  <h3 class="font-display text-3xl mt-2 tracking-tight leading-tight" style="font-variation-settings: 'opsz' 40;">
+    {name}
+  </h3>
+
+  <div class="mt-8 grid grid-cols-2 gap-4">
+    <div class="rounded-md bg-sand/60 p-4">
+      <Icon name="clock" size={18} class="text-ink-soft" />
+      <p class="eyebrow mt-3 text-[10px]">Duración</p>
+      <p class="text-xl mt-1 font-display tracking-tight" style="font-variation-settings: 'opsz' 24;">
+        {duration} min
+      </p>
+    </div>
+    <div class="rounded-md bg-sand/60 p-4">
+      <Icon name="sessions" size={18} class="text-ink-soft" />
+      <p class="eyebrow mt-3 text-[10px]">Sesiones</p>
+      <p class="text-xl mt-1 font-display tracking-tight" style="font-variation-settings: 'opsz' 24;">
+        {sessions.recommended}
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-8 pt-8 border-t border-line">
+    <p class="eyebrow text-ink-soft">Precio por sesión</p>
+    <p class="font-display mt-2 text-4xl tracking-tight" style="font-variation-settings: 'opsz' 60;">
+      {formatPriceShort(pricePerSession)}
+    </p>
+  </div>
+
+  {pack && (
+    <div class="mt-6 rounded-md bg-ink text-cream p-5 relative overflow-hidden">
+      <span class="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 text-[10px] tracking-[0.14em] uppercase font-medium rounded-full bg-wine text-cream">
+        {pack.discountPct}% off
+      </span>
+      <p class="eyebrow text-clay">Pack recomendado</p>
+      <p class="mt-2 font-display text-2xl tracking-tight" style="font-variation-settings: 'opsz' 32;">
+        {pack.sessions} sesiones
+      </p>
+      <p class="font-display text-3xl mt-1 tracking-tight" style="font-variation-settings: 'opsz' 40;">
+        {formatPriceShort(pack.price)}
+      </p>
+      <p class="mt-2 text-xs text-cream/60">
+        Ahorras {formatPriceShort(pricePerSession * pack.sessions - pack.price)} vs sesiones sueltas.
+      </p>
+    </div>
+  )}
+
+  <div class="mt-8 space-y-3">
+    <AgendarButton slug={slug} serviceId={serviceId} fullWidth size="lg" />
+    <a
+      href="/contacto"
+      class="block text-center text-sm text-ink-soft underline underline-offset-4 hover:text-ink transition"
+    >
+      ¿Dudas? Conversemos primero
+    </a>
+  </div>
+</aside>

@@ -1,0 +1,58 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import { site } from '@/data/site';
+import Icon from '@/components/ui/Icon.astro';
+
+const posts = [
+  'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=80&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&q=80&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800&q=80&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=800&q=80&auto=format&fit=crop',
+];
+---
+
+<Section bg="cream" padding="normal">
+  <Container>
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+      <div>
+        <p class="eyebrow">Síguenos</p>
+        <h2 class="mt-4 font-display leading-[0.95] tracking-[-0.03em]" style="font-size: clamp(2rem, 4.5vw, 3.5rem); font-variation-settings: 'opsz' 60;">
+          {site.contact.instagramHandle}
+        </h2>
+      </div>
+      <a
+        href={site.contact.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm tracking-tight underline underline-offset-4 hover:text-wine transition"
+      >
+        Ver en Instagram
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 md:gap-3">
+      {posts.map((src, i) => (
+        <a
+          href={site.contact.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group relative aspect-square overflow-hidden rounded-md bg-sand"
+        >
+          <img
+            src={src}
+            alt={`Post Instagram Nuelite ${i + 1}`}
+            loading="lazy"
+            class="w-full h-full object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-110"
+          />
+          <span class="absolute inset-0 bg-ink/0 group-hover:bg-ink/40 transition-colors duration-500 flex items-center justify-center">
+            <Icon name="instagram" size={28} class="text-cream opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          </span>
+        </a>
+      ))}
+    </div>
+  </Container>
+</Section>

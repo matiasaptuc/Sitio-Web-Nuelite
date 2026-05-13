@@ -1,0 +1,76 @@
+---
+import Container from '@/components/ui/Container.astro';
+import AgendarButton from '@/components/shared/AgendarButton.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+const heroImage = '/images/brand/nuelite-hero.webp';
+---
+
+<section class="relative bg-cream pt-10 lg:pt-12 pb-12 overflow-hidden">
+  <Container>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+      <div class="lg:col-span-7 fade-up">
+        <p class="eyebrow mb-6 inline-flex items-center gap-2">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-wine"></span>
+          Clínica estética boutique · Santiago
+        </p>
+
+        <h1 class="font-display tracking-[-0.04em] leading-[0.92]" style="font-size: clamp(2.75rem, 6.5vw, 6rem); font-variation-settings: 'opsz' 144, 'SOFT' 60;">
+          Tu belleza,<br />
+          <span class="italic font-light" style="font-variation-settings: 'opsz' 144, 'SOFT' 100;">elevada</span>.<br />
+          Naturalmente.
+        </h1>
+
+        <p class="mt-8 max-w-xl text-lg text-ink-soft leading-relaxed">
+          Realzamos tu belleza real con tecnología no invasiva de vanguardia y el
+          <span class="italic font-display" style="font-variation-settings: 'opsz' 32;">método NU — Natural Upgrade</span>.
+          Resultados visibles desde la primera sesión.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-3">
+          <AgendarButton size="lg" source="hero" />
+          <Button href="/metodo-nu" variant="secondary" size="lg">
+            Conocer el Método NU
+            <Icon name="arrow-right" size={14} />
+          </Button>
+        </div>
+
+        <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-[13px] text-ink-soft tracking-tight">
+          <span class="inline-flex items-center gap-2">
+            <Icon name="shield" size={16} class="text-wine" /> FDA approved
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <Icon name="sparkle" size={16} class="text-wine" /> Tecnología BTL
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <Icon name="leaf" size={16} class="text-wine" /> Sin downtime
+          </span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 fade-up-delayed">
+        <div class="relative aspect-[4/5] lg:aspect-[3/4] w-full rounded-lg overflow-hidden bg-sand">
+          <img
+            src={heroImage}
+            alt="Atención personalizada en Nuelite — clínica boutique"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute bottom-5 left-5 right-5 lg:bottom-7 lg:left-7 lg:right-7 bg-cream/95 backdrop-blur-sm rounded-md p-5 flex items-center gap-4 shadow-soft">
+            <div class="w-12 h-12 rounded-full bg-ink text-cream inline-flex items-center justify-center shrink-0">
+              <Icon name="sparkle" size={18} />
+            </div>
+            <div class="flex-1">
+              <p class="eyebrow text-ink-soft">Método NU</p>
+              <p class="text-sm tracking-tight mt-0.5">
+                Ciencia + estética consciente + nutrición.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

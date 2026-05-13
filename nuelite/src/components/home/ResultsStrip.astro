@@ -1,0 +1,22 @@
+---
+const items = [
+  '+25% masa muscular',
+  '−30% grasa en 4 sesiones',
+  'Lifting sin cirugía',
+  'Sin downtime',
+  'Resultados desde sesión 1',
+  'Tecnología BTL · FDA',
+];
+const doubled = [...items, ...items];
+---
+
+<section class="bg-ink text-cream py-6 overflow-hidden border-y border-ink/20">
+  <div class="flex marquee whitespace-nowrap">
+    {doubled.map((t) => (
+      <span class="inline-flex items-center gap-8 mx-8 text-2xl md:text-3xl font-display tracking-tight" style="font-variation-settings: 'opsz' 60;">
+        <span class="italic font-light" style="font-variation-settings: 'opsz' 60;">{t}</span>
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-clay shrink-0"></span>
+      </span>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,260 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import Badge from '@/components/ui/Badge.astro';
+import HowItWorks from '@/components/treatments/HowItWorks.astro';
+import BenefitInfographic from '@/components/treatments/BenefitInfographic.astro';
+import PriceSessionsCard from '@/components/treatments/PriceSessionsCard.astro';
+import FaqAccordion from '@/components/shared/FaqAccordion.astro';
+import AgendarButton from '@/components/shared/AgendarButton.astro';
+import TreatmentCard from '@/components/treatments/TreatmentCard.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { formatPriceShort } from '@/lib/format';
+import { labelOfZone, type ZoneId } from '@/data/zones';
+
+export async function getStaticPaths() {
+  const treatments = await getCollection('treatments');
+  return treatments.map((t) => ({
+    params: { slug: t.id },
+    props: { treatment: t },
+  }));
+}
+
+const { treatment } = Astro.props;
+const data = treatment.data;
+
+const all = await getCollection('treatments');
+const related = all
+  .filter((t) => t.id !== treatment.id && t.data.category === data.category)
+  .slice(0, 3);
+
+const seoTitle = data.seo?.title ?? `${data.name} — ${data.tech}`;
+const seoDescription = data.seo?.description ?? data.shortDescription;
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: data.name,
+  serviceType: data.tech,
+  description: data.shortDescription,
+  provider: { '@type': 'LocalBusiness', name: 'Nuelite' },
+  areaServed: 'Santiago, Chile',
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'CLP',
+    price: data.pricePerSession,
+  },
+};
+
+const faqLd = data.faq.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: data.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+  : null;
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  jsonLd={faqLd ? [serviceLd, faqLd] : serviceLd}
+  whatsappMessage={`Hola! Me interesa el tratamiento ${data.name} (${data.tech}). ¿Pueden contarme más?`}
+>
+  <section class="bg-cream pt-12 lg:pt-16 pb-16 lg:pb-20 border-b border-line/60">
+    <Container>
+      <nav class="text-xs text-ink-soft tracking-tight mb-10 flex items-center gap-2">
+        <a href="/" class="hover:text-ink transition">Inicio</a>
+        <span>/</span>
+        <a href="/tratamientos" class="hover:text-ink transition">Tratamientos</a>
+        <span>/</span>
+        <span class="text-ink">{data.name}</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-7">
+          <div class="flex flex-wrap gap-2 mb-7">
+            <Badge variant="ink">{data.tech}</Badge>
+            <Badge variant="cream">{data.category === 'rostro' ? 'Rostro' : 'Cuerpo'}</Badge>
+            {data.tier === 'flagship' && <Badge variant="wine">Flagship</Badge>}
+          </div>
+
+          <h1 class="font-display leading-[0.95] tracking-[-0.035em]" style="font-size: clamp(2.75rem, 7vw, 6rem); font-variation-settings: 'opsz' 144, 'SOFT' 50;">
+            {data.name}
+          </h1>
+          <p class="mt-6 max-w-xl font-display italic text-2xl text-ink-soft leading-tight" style="font-variation-settings: 'opsz' 60;">
+            {data.tagline}
+          </p>
+
+          <p class="mt-8 max-w-xl text-lg text-ink-soft leading-relaxed">
+            {data.shortDescription}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-ink-soft">
+            <span class="inline-flex items-center gap-2">
+              <Icon name="clock" size={16} />
+              {data.duration} min
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <Icon name="sessions" size={16} />
+              {data.sessions.recommended} sesiones recomendadas
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <Icon name="price" size={16} />
+              Desde {formatPriceShort(data.pricePerSession)}
+            </span>
+          </div>
+
+          <div class="mt-9">
+            <AgendarButton slug={treatment.id} serviceId={data.agendaproServiceId} size="lg" source="treatment-detail" label={`Agendar ${data.name}`} />
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative aspect-[4/5] rounded-lg overflow-hidden bg-sand">
+            {data.heroImageUrl ? (
+              <img
+                src={data.heroImageUrl}
+                alt={`${data.name} — ${data.tech}`}
+                loading="eager"
+                fetchpriority="high"
+                class="w-full h-full object-cover"
+              />
+            ) : (
+              <div class="absolute inset-0 grid place-items-center text-clay text-xs uppercase tracking-widest">
+                Foto {data.name}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <Section bg="sand" padding="loose">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <p class="eyebrow">Cómo funciona</p>
+          <h2 class="mt-5 font-display tracking-tight leading-[0.95]" style="font-size: clamp(2rem, 4.5vw, 3.5rem); font-variation-settings: 'opsz' 60;">
+            Ciencia + protocolo NU.
+          </h2>
+          <div class="mt-10">
+            <HowItWorks steps={data.howItWorks} />
+          </div>
+
+          <div class="mt-14">
+            <p class="eyebrow">Beneficios</p>
+            <h3 class="mt-4 font-display text-3xl tracking-tight" style="font-variation-settings: 'opsz' 40;">
+              Lo que vas a lograr.
+            </h3>
+            <div class="mt-6">
+              <BenefitInfographic benefits={data.benefits} />
+            </div>
+          </div>
+
+          <div class="mt-14">
+            <p class="eyebrow">Zonas</p>
+            <h3 class="mt-4 font-display text-3xl tracking-tight" style="font-variation-settings: 'opsz' 40;">
+              Tratamos.
+            </h3>
+            <div class="mt-6 flex flex-wrap gap-2">
+              {data.zones.map((z: ZoneId) => (
+                <span class="inline-flex items-center px-4 py-2 rounded-full border border-line bg-cream text-sm tracking-tight">
+                  {labelOfZone(z)}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {data.credentials.length > 0 && (
+            <div class="mt-14 pt-10 border-t border-line">
+              <p class="eyebrow">Credenciales</p>
+              <ul class="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink-soft">
+                {data.credentials.map((c: string) => (
+                  <li class="inline-flex items-center gap-2">
+                    <Icon name="check" size={16} class="text-wine" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <div class="lg:col-span-5">
+          <PriceSessionsCard
+            name={data.name}
+            slug={treatment.id}
+            serviceId={data.agendaproServiceId}
+            duration={data.duration}
+            sessions={data.sessions}
+            pricePerSession={data.pricePerSession}
+            pack={data.pack}
+          />
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  {data.faq.length > 0 && (
+    <Section bg="cream" padding="loose">
+      <Container>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+          <div class="lg:col-span-4">
+            <p class="eyebrow">Preguntas frecuentes</p>
+            <h2 class="mt-5 font-display leading-[0.95] tracking-[-0.03em]" style="font-size: clamp(2.25rem, 5vw, 3.75rem); font-variation-settings: 'opsz' 80;">
+              ¿Te preguntas...?
+            </h2>
+          </div>
+          <div class="lg:col-span-8">
+            <FaqAccordion items={data.faq} />
+          </div>
+        </div>
+      </Container>
+    </Section>
+  )}
+
+  {related.length > 0 && (
+    <Section bg="sand" padding="loose">
+      <Container>
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+          <div>
+            <p class="eyebrow">También puede interesarte</p>
+            <h2 class="mt-4 font-display tracking-tight leading-[0.95]" style="font-size: clamp(2rem, 4.5vw, 3.5rem); font-variation-settings: 'opsz' 60;">
+              Otros tratamientos de <span class="italic font-light" style="font-variation-settings: 'opsz' 144, 'SOFT' 100;">{data.category === 'rostro' ? 'rostro' : 'cuerpo'}</span>.
+            </h2>
+          </div>
+          <a href="/tratamientos" class="text-sm tracking-tight underline underline-offset-4 hover:text-wine transition">
+            Ver todos
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {related.map((t, i) => (
+            <TreatmentCard
+              slug={t.id}
+              name={t.data.name}
+              tagline={t.data.tagline}
+              tech={t.data.tech}
+              category={t.data.category}
+              tier={t.data.tier}
+              duration={t.data.duration}
+              sessions={t.data.sessions.recommended}
+              pricePerSession={t.data.pricePerSession}
+              packPrice={t.data.pack?.price}
+              imageUrl={t.data.heroImageUrl}
+              index={i}
+            />
+          ))}
+        </div>
+      </Container>
+    </Section>
+  )}
+</BaseLayout>

@@ -1,0 +1,11 @@
+{
+  "name": "sitio-web-nuelite",
+  "private": true,
+  "description": "Raíz del repo: el sitio vive en la carpeta nuelite/",
+  "scripts": {
+    "dev": "npm run dev --prefix nuelite",
+    "build": "npm run build --prefix nuelite",
+    "preview": "npm run preview --prefix nuelite",
+    "install:site": "npm install --prefix nuelite"
+  }
+}

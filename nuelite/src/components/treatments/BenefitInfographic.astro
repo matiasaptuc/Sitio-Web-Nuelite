@@ -1,0 +1,27 @@
+---
+import { labelOf, type BenefitId } from '@/data/benefits';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  benefits: readonly BenefitId[];
+}
+const { benefits } = Astro.props;
+
+const iconFor = (id: string) => {
+  if (['lifting', 'tono-muscular', 'definicion'].includes(id)) return 'sparkle';
+  if (['glow-facial'].includes(id)) return 'leaf';
+  if (['flacidez', 'celulitis', 'contorno', 'papada'].includes(id)) return 'shield';
+  return 'check';
+};
+---
+
+<ul class="grid grid-cols-2 md:grid-cols-3 gap-3">
+  {benefits.map((b) => (
+    <li class="flex items-center gap-3 bg-cream border border-line/70 rounded-full pl-3 pr-5 py-2">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sand text-ink shrink-0">
+        <Icon name={iconFor(b) as any} size={14} />
+      </span>
+      <span class="text-sm tracking-tight">{labelOf(b)}</span>
+    </li>
+  ))}
+</ul>
