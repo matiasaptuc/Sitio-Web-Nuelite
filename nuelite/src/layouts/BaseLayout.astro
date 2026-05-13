@@ -28,7 +28,7 @@ const {
 
 const orgLd = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': 'BeautySalon',
   '@id': site.url,
   name: site.name,
   description: site.description,
@@ -37,7 +37,10 @@ const orgLd = {
   telephone: site.contact.whatsapp,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Santiago',
+    streetAddress: 'Av. San Josemaría Escrivá de Balaguer 13105',
+    addressLocality: site.contact.addressLocality,
+    addressRegion: site.contact.addressRegion,
+    postalCode: site.contact.postalCode,
     addressCountry: 'CL',
   },
   sameAs: [site.contact.instagram],
